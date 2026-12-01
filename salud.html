@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Montalvo · Enfermero + Programador — Salud y Tecnología</title>
+<meta name="description" content="Enfermero profesional y desarrollador Full-Stack. Software clínico para IPS, consultorios y clínicas, tutorías de enfermería y calculadoras gratuitas: goteo, dosis, Glasgow, IMC y balance hídrico.">
+<meta property="og:title" content="Andrés Montalvo · Enfermero + Programador">
+<meta property="og:image" content="https://andresmontalvodev.vercel.app/avatar.webp">
+<link rel="icon" href="avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--accent:#16c79a;--accent2:#00e1ff;--fx-line:22,199,154}
+  .aurora i:nth-child(1){background:#16c79a}
+  .aurora i:nth-child(3){background:#0ea5e9}
+  .spot{background:radial-gradient(circle,rgba(22,199,154,.15),transparent 65%)}
+  .btn.primary{background:linear-gradient(135deg,#16c79a,#0ea5e9)}
+  .btn.primary:hover{box-shadow:0 10px 34px -10px #16c79a}
+  .chip.on{background:rgba(22,199,154,.16)}
+  .grad{background-image:linear-gradient(90deg,#16c79a,#00e1ff,#7cf5d4,#16c79a)}
+
+  .hero h1{font-size:clamp(34px,5.6vw,56px)}
+  .ecg-hero{width:100%;max-width:560px;height:46px;margin-top:18px;display:block}
+  .ecg-hero path{stroke:url(#ecgGrad);stroke-width:2.2;fill:none;stroke-dasharray:900;stroke-dashoffset:900;animation:ecg 2.6s linear infinite;filter:drop-shadow(0 0 6px #16c79a)}
+  @keyframes ecg{to{stroke-dashoffset:0}}
+  @media(max-width:760px){.ecg-hero{margin-inline:auto}}
+
+  /* PAE vs Debug */
+  .bridge{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch}
+  @media(max-width:760px){.bridge{grid-template-columns:1fr 34px 1fr}}
+  .bcol h3{font-size:15px;font-family:"JetBrains Mono",monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+  .bcol.l h3{color:#2ee6b6}.bcol.r h3{color:#9f8bff;text-align:right}
+  .bstep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;min-height:86px;transition:border-color .25s,transform .25s}
+  .bcol.l .bstep:hover{border-color:#2ee6b6;transform:translateX(-4px)}
+  .bcol.r .bstep:hover{border-color:#9f8bff;transform:translateX(4px)}
+  .bcol.r .bstep{text-align:right}
+  .bstep b{display:block;font-size:15px}
+  .bstep span{font-size:13px;color:var(--muted)}
+  .bmid{display:flex;flex-direction:column;padding-top:34px}
+  .bmid i{height:86px;margin-bottom:12px;position:relative}
+  .bmid i::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:linear-gradient(90deg,#2ee6b6,#9f8bff);background-size:200% 100%;animation:flow 2s linear infinite}
+  .bmid i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 14px #2ee6b6;animation:pulseDot 2s ease-in-out infinite}
+  @keyframes flow{to{background-position:-200% 0}}
+  @keyframes pulseDot{50%{transform:translate(-50%,-50%) scale(1.5)}}
+
+  /* Aporte */
+  .give{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .gv{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+  .gv .vi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(22,199,154,.13);color:#2ee6b6;margin-bottom:10px}
+  .gv b{display:block;font-size:16px;margin-bottom:4px}
+  .gv span{font-size:13.5px;color:var(--muted)}
+
+  /* Calculadoras */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .calc{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+  @media(max-width:820px){.calc{grid-template-columns:1fr}}
+  .calc .panel{min-height:330px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+  select{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:12px 14px;font:inherit;font-size:15px;outline:none}
+  select:focus{border-color:var(--accent)}
+  .res{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;position:relative;overflow:hidden}
+  .res .big{font-size:clamp(44px,7vw,64px);font-weight:700;letter-spacing:-2px;line-height:1}
+  .res .unit{color:var(--muted);font-size:14px}
+  .res .extra{font-size:13.5px;color:#c3c8d6;margin-top:10px;max-width:340px}
+  .res .lvl{margin-top:8px;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2)}
+  .res .lvl.g{color:#25d366;border-color:rgba(37,211,102,.4)}.res .lvl.y{color:#f5a524;border-color:rgba(245,165,36,.4)}.res .lvl.r{color:#ff5f57;border-color:rgba(255,95,87,.4)}
+  .drip{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#2ee6b6;opacity:.8;animation:drip var(--dt,1.5s) ease-in infinite;margin-bottom:6px}
+  @keyframes drip{0%{transform:translateY(-14px) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(18px) scale(1);opacity:0}}
+  .formula{font-size:12.5px;color:var(--dim);margin-top:14px;font-family:"JetBrains Mono",monospace}
+  .disc{font-size:12.5px;color:#f3c46b;padding:12px 14px;border-radius:12px;background:rgba(245,165,36,.07);border:1px solid rgba(245,165,36,.22);margin-top:16px}
+  .cpane{display:none}.cpane.on{display:contents}
+  .gcs{display:flex;flex-direction:column;gap:2px}
+
+  .hp{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+  .back:hover{color:var(--text)}
+  .back svg{transform:rotate(180deg)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="ecgGrad" x1="0" x2="1"><stop offset="0" stop-color="#16c79a" stop-opacity=".2"/><stop offset=".5" stop-color="#16c79a"/><stop offset="1" stop-color="#00e1ff"/></linearGradient></defs>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.900-1.5-3.900-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8ZM20.5 3.5A12 12 0 0 0 1.6 18L0 24l6.2-1.6A12 12 0 0 0 24 12c0-3.2-1.3-6.2-3.5-8.5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></g></symbol>
+  <symbol id="i-pp" viewBox="0 0 24 24"><path fill="currentColor" d="M7.1 21.6H3.3L6.4 2.4h7.2c3.9 0 6.2 2 5.6 5.6-.7 4.1-3.6 6.2-7.6 6.2H9.2l-1.2 7.4Zm2.7-10.8h1.9c2 0 3.3-1 3.6-2.900.3-1.8-.7-2.6-2.6-2.6h-1.8l-1.1 5.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 20h16M8 16v-4m4 4V8m4 8v-6"/></g></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+</svg>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
+<canvas id="bg"></canvas>
+<div class="spot" id="spot"></div>
+<div class="cur" id="cur"></div>
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo mono">&lt;<b>Takizawa</b>/&gt;</a>
+    <ul>
+      <li><a href="#puente">Enfermería + Código</a></li>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#herramientas">Herramientas</a></li>
+      <li><a href="#tutorias">Tutorías</a></li>
+      <li class="keep"><a href="index.html">Inicio</a></li>
+      <li class="keep"><a class="nav-pp" href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener"><svg class="i" style="width:15px;height:15px"><use href="#i-pp"/></svg>Donar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="avatar" style="background:conic-gradient(from var(--a),#16c79a,#00e1ff,#16c79a)">
+      <span class="orbit" style="border-color:rgba(22,199,154,.35)"><b style="background:#2ee6b6;box-shadow:0 0 14px #2ee6b6"></b></span>
+      <div class="ph"><img src="avatar.webp" alt="Foto de Andrés Montalvo"></div>
+      <span class="status" title="Disponible"></span>
+    </div>
+    <div class="hero-txt">
+      <div class="tags">
+        <span class="tag"><span class="dot"></span>Enfermero profesional · Desarrollador Full-Stack</span>
+      </div>
+      <h1><span class="scr">Cuido pacientes.</span><br><span class="grad scr">Programo soluciones.</span></h1>
+      <p class="lead">Soy Andrés Montalvo, enfermero profesional y desarrollador de software. Conozco desde adentro cómo funciona un servicio de salud: la entrega de turno, el kardex, la administración de medicamentos, los insumos que se acaban a mitad de la noche. Por eso construyo tecnología que el personal de salud sí quiere usar.</p>
+      <svg class="ecg-hero" viewBox="0 0 560 46" preserveAspectRatio="none"><path d="M0 24h120l8-8 8 8h30l8-20 10 38 10-30 8 12h80l8-8 8 8h30l8-20 10 38 10-30 8 12h168"/></svg>
+      <div class="cta">
+        <a class="btn primary mag" id="ctaIps" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Hablemos de tu IPS o consultorio</a>
+        <a class="btn mag" href="#herramientas"><svg class="i"><use href="#i-clip"/></svg>Calculadoras de enfermería</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PUENTE -->
+  <section id="puente" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Enfermería + Código</div><h2 class="scr">El mismo método, dos mundos</h2></div>
+      <p>El Proceso de Atención de Enfermería es exactamente como depuro software.</p>
+    </div>
+    <div class="bridge">
+      <div class="bcol l">
+        <h3>Enfermería · PAE</h3>
+        <div class="bstep st"><b>Valoración</b><span>Recojo datos: signos vitales, antecedentes, lo que el paciente cuenta.</span></div>
+        <div class="bstep st"><b>Diagnóstico</b><span>Identifico el problema real detrás de los síntomas.</span></div>
+        <div class="bstep st"><b>Planeación</b><span>Defino objetivos e intervenciones con prioridades.</span></div>
+        <div class="bstep st"><b>Ejecución</b><span>Aplico los cuidados con seguridad y registro todo.</span></div>
+        <div class="bstep st"><b>Evaluación</b><span>Verifico si funcionó y ajusto el plan.</span></div>
+      </div>
+      <div class="bmid"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bcol r">
+        <h3>Software · Debug</h3>
+        <div class="bstep st"><b>Análisis</b><span>Logs, métricas y lo que el usuario reporta.</span></div>
+        <div class="bstep st"><b>Causa raíz</b><span>Encuentro el error real, no solo el síntoma.</span></div>
+        <div class="bstep st"><b>Diseño</b><span>Planeo la solución y su impacto en el sistema.</span></div>
+        <div class="bstep st"><b>Desarrollo</b><span>Implemento con pruebas y control de versiones.</span></div>
+        <div class="bstep st"><b>Monitoreo</b><span>Confirmo que quedó resuelto en producción.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APORTE -->
+  <section class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Lo que aporto</div><h2 class="scr">Por qué un enfermero que programa</h2></div>
+    </div>
+    <div class="give">
+      <div class="gv glow st"><span class="vi"><svg class="i"><use href="#i-chat"/></svg></span><b>Hablo los dos idiomas</b><span>Traduzco entre médicos, enfermeras, administrativos y desarrolladores. Menos malentendidos, menos reprocesos.</span></div>
+      <div class="gv glow st"><span class="vi"><svg class="i"><use href="#i-heart"/></svg></span><b>Seguridad del paciente en el diseño</b><span>Alertas, doble verificación y los correctos de la administración de medicamentos pensados desde la pantalla.</span></div>
+      <div class="gv glow st"><span class="vi"><svg class="i"><use href="#i-shield"/></svg></span><b>Datos de salud protegidos</b><span>Diseño pensando en la Ley 1581 de 2012 de protección de datos y en el manejo reservado de la historia clínica.</span></div>
+      <div class="gv glow st"><span class="vi"><svg class="i"><use href="#i-moon"/></svg></span><b>Pensado para el turno real</b><span>Pantallas rápidas, pocos clics y uso desde el celular, porque en un turno no hay tiempo para software lento.</span></div>
+    </div>
+  </section>
+
+  <!-- SOLUCIONES SALUD -->
+  <section id="soluciones" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Soluciones para salud</div><h2 class="scr">Tecnología para tu servicio</h2></div>
+      <p>Para IPS, clínicas, consultorios, home care y programas académicos.</p>
+    </div>
+    <div class="svc">
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-clip"/></svg></span>
+        <h4>Registros de enfermería digitales</h4><p>Kardex, notas de enfermería, signos vitales y entrega de turno en un solo lugar.</p>
+        <ul><li>Formatos adaptados a tu institución</li><li>Uso desde tablet o celular</li><li>Historial por paciente</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$2.500.000</b><small>COP</small></div>
+        <button class="btn primary mag" data-quote="Registros de enfermería digitales">Cotizar</button></div>
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-box"/></svg></span>
+        <h4>Inventario de insumos y oxígeno</h4><p>Control de medicamentos, insumos, cilindros y equipos biomédicos.</p>
+        <ul><li>Alertas de stock y vencimientos</li><li>Trazabilidad con evidencia fotográfica</li><li>Basado en mi proyecto Oxigeno</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$2.000.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Inventario de insumos y oxígeno">Cotizar</button></div>
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-cal"/></svg></span>
+        <h4>Citas y recordatorios por WhatsApp</h4><p>Un asistente que agenda, confirma y recuerda citas para reducir inasistencias.</p>
+        <ul><li>Agenda en línea para pacientes</li><li>Recordatorios automáticos</li><li>Pase a la recepción cuando se necesita</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$1.500.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Citas y recordatorios por WhatsApp">Cotizar</button></div>
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-chart"/></svg></span>
+        <h4>Indicadores de calidad</h4><p>Tableros para seguir caídas, lesiones por presión, infecciones y adherencia a protocolos.</p>
+        <ul><li>Datos en tiempo real</li><li>Reportes listos para comité</li><li>Exportación a Excel y PDF</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$1.800.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Tablero de indicadores de calidad">Cotizar</button></div>
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-web"/></svg></span>
+        <h4>Web para consultorio o IPS</h4><p>Presencia profesional con servicios, profesionales, ubicación y agenda.</p>
+        <ul><li>Diseño confiable y adaptado a celular</li><li>Botón de WhatsApp y citas</li><li>Lista en días</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$800.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Web para consultorio o IPS">Cotizar</button></div>
+      <div class="sv glow st"><span class="vi" style="background:rgba(22,199,154,.13);color:#2ee6b6"><svg class="i"><use href="#i-book"/></svg></span>
+        <h4>Material educativo digital</h4><p>Apps y simuladores para formación de estudiantes y personal de enfermería.</p>
+        <ul><li>Casos clínicos interactivos</li><li>Bancos de preguntas</li><li>Calculadoras como las de abajo</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$1.200.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Material educativo digital de enfermería">Cotizar</button></div>
+    </div>
+    <p class="note">Precios base; el valor final depende del alcance y se acuerda antes de empezar.</p>
+  </section>
+
+  <!-- HERRAMIENTAS -->
+  <section id="herramientas" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Herramientas gratuitas</div><h2 class="scr">Calculadoras de enfermería</h2></div>
+      <p>Hechas por un enfermero, para el turno. Gratis y sin registro.</p>
+    </div>
+    <div class="tabs chips" id="ctabs">
+      <button class="chip on" data-t="goteo">Goteo IV</button>
+      <button class="chip" data-t="bomba">Bomba de infusión</button>
+      <button class="chip" data-t="dosis">Dosis</button>
+      <button class="chip" data-t="glasgow">Escala de Glasgow</button>
+      <button class="chip" data-t="imc">IMC</button>
+      <button class="chip" data-t="balance">Balance hídrico</button>
+    </div>
+    <div class="calc">
+      <div class="panel" id="cform">
+        <!-- Goteo -->
+        <div class="cpane on" data-p="goteo"><div class="fgrid">
+          <div><label>Volumen a pasar (ml)</label><input type="number" min="0" id="g_vol" value="500"></div>
+          <div><label>Tiempo (horas)</label><input type="number" min="0" step="0.5" id="g_h" value="8"></div>
+          <div><label>Tipo de equipo</label><select id="g_f"><option value="20">Macrogotero · 20 gotas/ml</option><option value="15">Macrogotero · 15 gotas/ml</option><option value="10">Macrogotero · 10 gotas/ml</option><option value="60">Microgotero · 60 microgotas/ml</option></select></div>
+        </div><p class="formula">gotas/min = volumen (ml) × factor ÷ (horas × 60)</p></div>
+        <!-- Bomba -->
+        <div class="cpane" data-p="bomba"><div class="fgrid">
+          <div><label>Volumen total (ml)</label><input type="number" min="0" id="b_vol" value="1000"></div>
+          <div><label>Tiempo (horas)</label><input type="number" min="0" step="0.5" id="b_h" value="24"></div>
+        </div><p class="formula">ml/h = volumen (ml) ÷ horas</p></div>
+        <!-- Dosis -->
+        <div class="cpane" data-p="dosis"><div class="fgrid">
+          <div><label>Dosis ordenada (mg)</label><input type="number" min="0" id="d_ord" value="250"></div>
+          <div><label>Dosis disponible (mg)</label><input type="number" min="0" id="d_disp" value="500"></div>
+          <div><label>En un volumen de (ml)</label><input type="number" min="0" id="d_vol" value="5"></div>
+        </div><p class="formula">ml a administrar = (dosis ordenada ÷ dosis disponible) × volumen</p></div>
+        <!-- Glasgow -->
+        <div class="cpane" data-p="glasgow"><div class="gcs">
+          <label>Apertura ocular (O)</label><select id="gc_o"><option value="4">4 · Espontánea</option><option value="3">3 · Al estímulo verbal</option><option value="2">2 · Al dolor</option><option value="1">1 · Ninguna</option></select>
+          <label>Respuesta verbal (V)</label><select id="gc_v"><option value="5">5 · Orientado</option><option value="4">4 · Confuso</option><option value="3">3 · Palabras inapropiadas</option><option value="2">2 · Sonidos incomprensibles</option><option value="1">1 · Ninguna</option></select>
+          <label>Respuesta motora (M)</label><select id="gc_m"><option value="6">6 · Obedece órdenes</option><option value="5">5 · Localiza el dolor</option><option value="4">4 · Retira al dolor</option><option value="3">3 · Flexión anormal (decorticación)</option><option value="2">2 · Extensión (descerebración)</option><option value="1">1 · Ninguna</option></select>
+        </div></div>
+        <!-- IMC -->
+        <div class="cpane" data-p="imc"><div class="fgrid">
+          <div><label>Peso (kg)</label><input type="number" min="0" step="0.1" id="i_p" value="70"></div>
+          <div><label>Talla (cm)</label><input type="number" min="0" id="i_t" value="170"></div>
+        </div><p class="formula">IMC = peso (kg) ÷ talla (m)²</p></div>
+        <!-- Balance -->
+        <div class="cpane" data-p="balance"><div class="fgrid">
+          <div><label>Ingresos · vía oral (ml)</label><input type="number" min="0" id="h_vo" value="800"></div>
+          <div><label>Ingresos · líquidos IV (ml)</label><input type="number" min="0" id="h_iv" value="1000"></div>
+          <div><label>Ingresos · otros (ml)</label><input type="number" min="0" id="h_oi" value="0"></div>
+          <div><label>Egresos · diuresis (ml)</label><input type="number" min="0" id="h_ur" value="1200"></div>
+          <div><label>Egresos · drenajes / vómito (ml)</label><input type="number" min="0" id="h_dr" value="100"></div>
+          <div><label>Pérdidas insensibles (ml)</label><input type="number" min="0" id="h_pi" value="0"></div>
+        </div><p class="formula">balance = ingresos − egresos · insensibles aprox. según protocolo de tu institución</p></div>
+      </div>
+      <div class="panel res glow" id="cres"></div>
+    </div>
+    <p class="disc">Herramienta de apoyo educativo. Verifica siempre cada cálculo con la orden médica, el protocolo de tu institución y una segunda persona antes de administrar.</p>
+  </section>
+
+  <!-- TUTORIAS -->
+  <section id="tutorias" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Tutorías</div><h2 class="scr">Aprende con quien está en ambos lados</h2></div>
+      <p>Enfermería, matemáticas y programación, explicadas con casos reales.</p>
+    </div>
+    <div class="tut">
+      <div class="tc glow st" style="--t:#2ee6b6">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-heart"/></svg></span><h4>Enfermería</h4></div>
+        <p>Para estudiantes y profesionales que quieren reforzar o preparar prácticas.</p>
+        <div class="topics"><span>Cálculo de dosis y goteo</span><span>Farmacología</span><span>PAE</span><span>NANDA · NIC · NOC</span><span>Valoración y signos vitales</span><span>Casos clínicos</span></div>
+        <button class="btn mag" data-tutor="Enfermería">Agendar clase</button>
+      </div>
+      <div class="tc glow st" style="--t:#00e1ff">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-chart"/></svg></span><h4>Matemáticas</h4></div>
+        <p>Incluida la matemática que se usa en salud: proporciones, conversiones y estadística.</p>
+        <div class="topics"><span>Álgebra</span><span>Cálculo</span><span>Estadística y bioestadística</span><span>Regla de tres y conversiones</span><span>Pruebas Saber</span></div>
+        <button class="btn mag" data-tutor="Matemáticas">Agendar clase</button>
+      </div>
+      <div class="tc glow st" style="--t:#9f8bff">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-web"/></svg></span><h4>Programación</h4></div>
+        <p>Desde cero, ideal si vienes de salud y quieres crear tus propias herramientas.</p>
+        <div class="topics"><span>Lógica</span><span>Python</span><span>JavaScript</span><span>Bases de datos</span><span>Proyectos de grado</span></div>
+        <button class="btn mag" data-tutor="Programación">Agendar clase</button>
+      </div>
+    </div>
+    <div class="note" style="text-align:center;margin-top:16px">Tutorías desde <b style="color:var(--text)">$40.000 COP por hora</b> · virtuales o presenciales en Colombia.</div>
+  </section>
+
+  <!-- PROYECTOS SALUD -->
+  <section class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Proyectos</div><h2 class="scr">Ya lo he construido</h2></div>
+    </div>
+    <div class="hp">
+      <article class="proj glow tilt st"><div class="top"><h4>Oxigeno</h4><span class="badge">Salud</span></div>
+        <p>Sistema operativo logístico para salud: cilindros de oxígeno, concentradores y activos médicos con evidencia fotográfica.</p>
+        <div class="stack"><span>TypeScript</span><span>Multi-tenant</span></div>
+        <div class="acts"><a href="https://github.com/TakizawaXD/Oxigeno" target="_blank" rel="noopener">Repositorio ↗</a></div></article>
+      <article class="proj glow tilt st"><div class="top"><h4>Sistema de gestión médica</h4><span class="badge">Salud</span></div>
+        <p>Gestión de pacientes y atención médica desarrollada en Java.</p>
+        <div class="stack"><span>Java</span></div>
+        <div class="acts"><a href="https://github.com/TakizawaXD/Medica" target="_blank" rel="noopener">Repositorio ↗</a></div></article>
+      <article class="proj glow tilt st"><div class="top"><h4>Ultron · Asistente de WhatsApp</h4><span class="badge">IA</span></div>
+        <p>Asistente con IA que atiende, responde y pasa a una persona: la base para agendar citas de pacientes.</p>
+        <div class="stack"><span>Node.js</span><span>WhatsApp</span><span>IA</span></div>
+        <div class="acts"><a href="https://github.com/TakizawaXD/ultron-whatsapp-bot" target="_blank" rel="noopener">Repositorio ↗</a></div></article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="reveal">
+    <div class="panel donate" style="--x:0">
+      <div>
+        <div class="kicker mono">Trabajemos juntos</div>
+        <h3 class="scr">¿Tu servicio de salud necesita tecnología?</h3>
+        <p>Cuéntame cómo trabajan hoy y qué les quita tiempo. Te propongo una solución con precio claro.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <a class="btn wa mag" id="ctaWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn ml mag" href="mailto:andresmontalvo2222@gmail.com?subject=Proyecto%20de%20salud"><svg class="i"><use href="#i-mail"/></svg>Correo</a>
+      </div>
+    </div>
+    <p style="margin-top:22px"><a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg>Volver al perfil principal</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Andrés Montalvo · Enfermero profesional y desarrollador Full-Stack</span>
+    <span><a href="mailto:andresmontalvo2222@gmail.com">andresmontalvo2222@gmail.com</a> · <a href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener">Donar con PayPal</a></span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="fx.js"></script>
+<script>
+const PHONE = "573152738241";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+$("#ctaIps").href = wa("Hola Andrés, vi tu página de Salud + Tech. Trabajo en una institución de salud y quiero hablar de un proyecto.\n\nInstitución: \nNecesidad: ");
+$("#ctaWa").href = $("#fab").href = wa("Hola Andrés, vi tu página de Salud + Tech y quiero hablar contigo.");
+$$("[data-quote]").forEach(b => b.addEventListener("click", () => window.open(wa(`Hola Andrés, quiero cotizar: ${b.dataset.quote}.\n\nInstitución / consultorio: \nNúmero de usuarios aproximado: `), "_blank", "noopener")));
+$$("[data-tutor]").forEach(b => b.addEventListener("click", () => window.open(wa(`Hola Andrés, quiero agendar una tutoría de ${b.dataset.tutor}.\n\nTema: \nNivel: \nDisponibilidad: `), "_blank", "noopener")));
+$$("h1 .scr").forEach(fxScramble);
+$("#y").textContent = new Date().getFullYear();
+
+/* ===== Calculadoras ===== */
+const num = id => parseFloat(($("#"+id).value || "").replace(",", ".")) || 0;
+const fmt = (n, d=1) => Number.isFinite(n) ? n.toLocaleString("es-CO", {maximumFractionDigits:d}) : "—";
+let tab = "goteo";
+const CALC = {
+  goteo(){ const v=num("g_vol"), h=num("g_h"), f=+$("#g_f").value; if(!v||!h) return empty();
+    const gpm = v*f/(h*60), mlh = v/h;
+    return {big:fmt(gpm,0), unit: f===60 ? "microgotas por minuto" : "gotas por minuto", drip: Math.max(.25, Math.min(3, 60/Math.max(gpm,1))),
+      extra:`Exacto: ${fmt(gpm,2)}. Equivale a ${fmt(mlh,1)} ml/h${f===60?" (en microgotero, microgotas/min = ml/h)":""}.`}; },
+  bomba(){ const v=num("b_vol"), h=num("b_h"); if(!v||!h) return empty();
+    return {big:fmt(v/h,1), unit:"ml por hora", extra:`${fmt(v,0)} ml en ${fmt(h,1)} h. En microgotero serían ${fmt(v/h,0)} microgotas/min.`}; },
+  dosis(){ const o=num("d_ord"), d=num("d_disp"), v=num("d_vol"); if(!o||!d||!v) return empty();
+    const ml=o/d*v; return {big:fmt(ml,2), unit:"ml a administrar", extra:`Concentración: ${fmt(d/v,2)} mg/ml.${o>d?" La dosis ordenada es mayor que la presentación: revisa si necesitas más de una ampolla.":""}`}; },
+  glasgow(){ const o=+$("#gc_o").value, v=+$("#gc_v").value, m=+$("#gc_m").value, t=o+v+m;
+    const lvl = t>=13 ? ["g","Leve (13–15)"] : t>=9 ? ["y","Moderado (9–12)"] : ["r","Grave (≤ 8)"];
+    return {big:t, unit:"puntos sobre 15", lvl, extra:`O${o} · V${v} · M${m}`}; },
+  imc(){ const p=num("i_p"), t=num("i_t")/100; if(!p||!t) return empty();
+    const b=p/(t*t);
+    const lvl = b<18.5 ? ["y","Bajo peso"] : b<25 ? ["g","Peso normal"] : b<30 ? ["y","Sobrepeso"] : ["r", b<35?"Obesidad grado I":b<40?"Obesidad grado II":"Obesidad grado III"];
+    return {big:fmt(b,1), unit:"kg/m²", lvl, extra:"Clasificación de la OMS para adultos."}; },
+  balance(){ const i=num("h_vo")+num("h_iv")+num("h_oi"), e=num("h_ur")+num("h_dr")+num("h_pi"), b=i-e;
+    const lvl = b>0 ? ["g","Balance positivo"] : b<0 ? ["y","Balance negativo"] : ["g","Balance neutro"];
+    return {big:(b>0?"+":"")+fmt(b,0), unit:"ml", lvl, extra:`Ingresos ${fmt(i,0)} ml · Egresos ${fmt(e,0)} ml`}; }
+};
+function empty(){ return {big:"—", unit:"completa los datos"}; }
+function render(){
+  const r = CALC[tab]();
+  $("#cres").innerHTML = `${r.drip?`<div class="drip" style="--dt:${r.drip}s"></div>`:""}<div class="big grad">${r.big}</div><div class="unit">${r.unit}</div>${r.lvl?`<div class="lvl ${r.lvl[0]}">${r.lvl[1]}</div>`:""}${r.extra?`<div class="extra">${r.extra}</div>`:""}`;
+}
+$("#ctabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if(!b) return;
+  $$("#ctabs .chip").forEach(c => c.classList.toggle("on", c===b)); tab = b.dataset.t;
+  $$(".cpane").forEach(p => p.classList.toggle("on", p.dataset.p===tab)); render(); });
+$("#cform").addEventListener("input", render);
+$("#cform").addEventListener("change", render);
+render();
+</script>
+<script src="music.js" data-style="ambient"></script>
+</body>
+</html>

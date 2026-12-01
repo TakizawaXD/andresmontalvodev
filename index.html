@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Montalvo · Takizawa — Full-Stack Developer</title>
+<meta name="description" content="Andrés Montalvo (Takizawa). Full-Stack Developer en Colombia. Software, IA, bots y videojuegos. Redes, contacto y proyectos actualizados desde GitHub.">
+<meta property="og:title" content="Andrés Montalvo · Takizawa">
+<meta property="og:description" content="Full-Stack Developer · Software, IA, bots y videojuegos · Colombia">
+<meta property="og:image" content="https://andresmontalvodev.vercel.app/avatar.webp">
+<link rel="icon" href="avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.200.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L7 4.2H5l12 16Z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a20 20 0 0 0 6 3l1.3-2a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a20 20 0 0 0 6-3c.5-5.2-.9-9.8-3.600-13.8ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.300-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8ZM20.5 3.5A12 12 0 0 0 1.6 18L0 24l6.2-1.6A12 12 0 0 0 24 12c0-3.2-1.3-6.2-3.5-8.5Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M23.9 3.6 20.3 20.8c-.3 1.2-1 1.5-2 .9l-5.5-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.6 10.2-9.2c.4-.4-.1-.6-.7-.2L6.4 13.6.9 11.9c-1.2-.4-1.2-1.2.3-1.8L22.4 2c1-.4 1.9.2 1.5 1.6Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></g></symbol>
+  <symbol id="i-pp" viewBox="0 0 24 24"><path fill="currentColor" d="M7.1 21.6H3.3L6.4 2.4h7.2c3.9 0 6.2 2 5.6 5.6-.7 4.1-3.6 6.2-7.6 6.2H9.2l-1.2 7.4Zm2.7-10.8h1.9c2 0 3.3-1 3.6-2.9.3-1.8-.7-2.6-2.6-2.6h-1.8l-1.1 5.5Z"/><path fill="currentColor" opacity=".55" d="M20.6 9.2c-.8 4.4-3.9 6.4-7.9 6.4h-1.4l-1.1 6H6.9l.3-1.6h2.3l1.2-7.4h2.4c3.6 0 6.3-1.6 7.3-5.1.4.5.3 1.100.2 1.7Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L15 14.5H9l-.7 1.1A3.5 3.5 0 0 1 2 13.5V12a4 4 0 0 1 4-4Z"/><path d="M7 11v3m-1.5-1.5h3M16 11.5h.01M18 13h.01"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+
+  <symbol id="i-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M3 13h4m10 0h4M4 7l3 2m13-2-3 2M4 19l3-2m13 2-3-2M12 11v9"/></g></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7 12h10"/></g></symbol>
+  <symbol id="i-slow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.3l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1Z"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></g></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 5V4H6l6 8-6 8h12v-1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
+<canvas id="bg"></canvas>
+<div class="spot" id="spot"></div>
+<div class="cur" id="cur"></div>
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo mono">&lt;<b>Takizawa</b>/&gt;</a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#tutorias">Tutorías</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li class="keep"><a href="salud.html" style="color:#2ee6b6">Salud + Tech</a></li>
+      <li class="keep"><a class="nav-pp" href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener"><svg class="i" style="width:15px;height:15px"><use href="#i-pp"/></svg>Donar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="avatar" id="avatar">
+      <span class="orbit"><b></b></span>
+      <div class="ph"><img src="avatar.webp" alt="Foto de Andrés Montalvo"></div>
+      <span class="status" id="avStatus" title="Disponible"></span>
+    </div>
+    <div class="hero-txt">
+      <div class="tags">
+        <span class="tag"><span class="dot" id="dot"></span><span id="clock">Colombia</span></span>
+        <span class="tag live mono" id="lastPush"><svg class="i" style="width:13px;height:13px"><use href="#i-gh"/></svg>Conectando con GitHub…</span>
+      </div>
+      <h1 id="name"><span class="scr">Andrés</span> <span class="grad scr">Montalvo</span>
+        <span class="alias mono">@TakizawaXD · Full-Stack Developer · Enfermero profesional · Tutor · TAKER</span>
+      </h1>
+      <div class="roles mono">&gt; <span class="typed" id="typed"></span><span class="caret"></span></div>
+      <p class="lead">Desarrollador Full-Stack que convierte ideas en productos que funcionan de verdad: sistemas SaaS para negocios, bots de WhatsApp con IA que venden por ti, herramientas de ciberseguridad y hasta un RPG en pixel art. Si se puede programar, me interesa.</p>
+      <div class="cta">
+        <a class="btn primary mag" href="#soluciones">Resolver mi problema<svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn mag" href="#servicios"><svg class="i"><use href="#i-layers"/></svg>Servicios y precios</a>
+                <a class="btn pp mag" href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener"><svg class="i"><use href="#i-pp"/></svg>Donar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE MI -->
+  <section id="sobre" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Sobre mí</div><h2 class="scr">Hola, soy Andrés</h2></div>
+    </div>
+    <div class="about">
+      <div class="panel">
+        <p>Soy desarrollador Full-Stack en Colombia y fundador de <strong>TAKER</strong>, donde hacemos software e inteligencia artificial para negocios. Me muevo cómodo de punta a punta: diseño la interfaz, armo la API, modelo la base de datos y lo dejo desplegado en la nube.</p>
+        <p>He construido <strong>sistemas de facturación multiempresa, plataformas logísticas, ERPs escolares y control de producción</strong> para talleres reales. También bots de WhatsApp que atienden clientes 24/7, suites de ciberseguridad con agentes de IA y <strong>Eryndor</strong>, un action-RPG que ya tiene versión pública.</p>
+        <p>Además soy <strong>enfermero profesional</strong>. Conozco por dentro cómo funciona un servicio de salud, y eso me permite construir <a href="salud.html" style="color:#2ee6b6;border-bottom:1px dotted">software clínico que el personal sí quiere usar</a>.</p>
+        <p>También doy <a href="#tutorias" style="color:var(--accent2);border-bottom:1px dotted">tutorías de programación, matemáticas y enfermería</a>: explico como me hubiera gustado que me explicaran a mí.</p>
+        <p>Me obsesiona que lo que entrego <strong>se vea bien, sea rápido y no se rompa</strong> cuando lo usan de verdad. Si tienes un negocio que quiere automatizar, una idea que no sabes cómo aterrizar o un equipo que necesita a alguien que resuelva, escríbeme.</p>
+      </div>
+      <div class="panel vals">
+        <div class="val st"><span class="vi"><svg class="i"><use href="#i-bolt"/></svg></span><div><b>Del boceto a producción</b><span>Producto completo, no solo una parte.</span></div></div>
+        <div class="val st"><span class="vi"><svg class="i"><use href="#i-cpu"/></svg></span><div><b>IA que trabaja</b><span>Agentes y bots que atienden, venden y automatizan.</span></div></div>
+        <div class="val st"><span class="vi"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Seguridad desde el diseño</b><span>Multi-tenant, RLS y revisión de vulnerabilidades.</span></div></div>
+        <div class="val st"><span class="vi"><svg class="i"><use href="#i-game"/></svg></span><div><b>Creatividad de gamer</b><span>Interfaces con personalidad, no plantillas.</span></div></div>
+        <div class="now">Trabajando ahora en <b id="nowWorking">Eryndor · Ultron · SQL LAB</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Servicios</div><h2 class="scr">Lo que puedo hacer por ti</h2></div>
+      <p>Precio claro desde el inicio. Pagas por resultados, no por horas perdidas.</p>
+    </div>
+    <div class="svc">
+      <div class="sv glow st hot"><span class="ribbon">Más pedido</span>
+        <span class="vi"><svg class="i"><use href="#i-bug"/></svg></span>
+        <h4>Solución de errores y soporte</h4>
+        <p>Tu web, app o bot dejó de funcionar y necesitas que vuelva ya.</p>
+        <ul><li>Diagnóstico de la causa real, no parches</li><li>Errores en producción, caídas y lentitud</li><li>Informe de qué pasó y cómo evitarlo</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$150.000</b><small>COP por incidente</small></div>
+        <button class="btn primary mag" data-quote="Solución de errores y soporte">Cotizar por WhatsApp</button></div>
+      <div class="sv glow st">
+        <span class="vi"><svg class="i"><use href="#i-web"/></svg></span>
+        <h4>Página web profesional</h4>
+        <p>Landing, portafolio o web de negocio rápida, bonita y lista para vender.</p>
+        <ul><li>Diseño a medida, adaptado a celular</li><li>Botón de WhatsApp y formulario</li><li>Dominio, hosting y SEO básico</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$700.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Página web profesional">Cotizar por WhatsApp</button></div>
+      <div class="sv glow st">
+        <span class="vi"><svg class="i"><use href="#i-layers"/></svg></span>
+        <h4>Sistema a medida (SaaS, ERP, CRM)</h4>
+        <p>Facturación, inventario, logística, producción o lo que tu negocio necesite.</p>
+        <ul><li>Usuarios, roles y multiempresa</li><li>Reportes y paneles en tiempo real</li><li>Funciona en web y celular</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$3.000.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Sistema a medida (SaaS, ERP, CRM)">Cotizar por WhatsApp</button></div>
+      <div class="sv glow st">
+        <span class="vi"><svg class="i"><use href="#i-robot"/></svg></span>
+        <h4>Bot de WhatsApp con IA</h4>
+        <p>Un asesor que responde, agenda y vende 24/7 mientras tú descansas.</p>
+        <ul><li>Respuestas con inteligencia artificial</li><li>Catálogo, citas y pase a humano</li><li>Panel para ver todos los chats</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$1.500.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Bot de WhatsApp con IA">Cotizar por WhatsApp</button></div>
+      <div class="sv glow st">
+        <span class="vi"><svg class="i"><use href="#i-shield"/></svg></span>
+        <h4>Auditoría de seguridad</h4>
+        <p>Revisión de tu web o sistema antes de que alguien más encuentre los huecos.</p>
+        <ul><li>Vulnerabilidades comunes (XSS, inyección, accesos)</li><li>Reporte con prioridades</li><li>Corrección de lo crítico</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$900.000</b><small>COP</small></div>
+        <button class="btn mag" data-quote="Auditoría de seguridad">Cotizar por WhatsApp</button></div>
+      <div class="sv glow st">
+        <span class="vi"><svg class="i"><use href="#i-book"/></svg></span>
+        <h4>Tutorías personalizadas</h4>
+        <p>Clases uno a uno, virtuales o presenciales, a tu ritmo y con ejercicios reales.</p>
+        <ul><li>Programación: desde cero hasta proyectos</li><li>Matemáticas: álgebra, cálculo, estadística</li><li>Enfermería: farmacología, cálculo de dosis, procesos</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$40.000</b><small>COP por hora</small></div>
+        <a class="btn mag" href="#tutorias">Ver tutorías</a></div>
+      <div class="sv glow st" style="border-color:rgba(46,230,182,.35)">
+        <span class="vi" style="background:rgba(46,230,182,.12);color:#2ee6b6"><svg class="i"><use href="#i-heart"/></svg></span>
+        <h4>Software para salud</h4>
+        <p>Para IPS, consultorios y clínicas, hecho por un enfermero que programa.</p>
+        <ul><li>Registros de enfermería y kardex digital</li><li>Inventario de insumos y oxígeno</li><li>Citas y recordatorios por WhatsApp</li></ul>
+        <div class="price"><small>desde</small><b class="grad">$2.500.000</b><small>COP</small></div>
+        <a class="btn hl mag" href="salud.html">Ver Salud + Tech</a></div>
+    </div>
+    <p class="note">Los precios son valores base: el costo final depende del alcance y se acuerda antes de empezar.</p>
+  </section>
+
+  <!-- SOLUCIONES -->
+  <section id="soluciones" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Solución de problemas</div><h2 class="scr">¿Qué está fallando?</h2></div>
+      <p>Elige tu problema: te digo qué hacer ya mismo y me lo envías en un clic.</p>
+    </div>
+    <div class="diag">
+      <div class="panel">
+        <h3>1. Tu problema</h3>
+        <p class="sub">Selecciona el que más se parezca.</p>
+        <div class="probs" id="probs">
+          <button class="pb on" data-p="down"><svg class="i"><use href="#i-down"/></svg>Mi página está caída</button>
+          <button class="pb" data-p="slow"><svg class="i"><use href="#i-slow"/></svg>Está muy lenta</button>
+          <button class="pb" data-p="error"><svg class="i"><use href="#i-bug"/></svg>Sale un error o pantalla en blanco</button>
+          <button class="pb" data-p="bot"><svg class="i"><use href="#i-robot"/></svg>Mi bot de WhatsApp no responde</button>
+          <button class="pb" data-p="db"><svg class="i"><use href="#i-db"/></svg>Perdí datos / falla la base de datos</button>
+          <button class="pb" data-p="hack"><svg class="i"><use href="#i-shield"/></svg>Creo que me hackearon</button>
+          <button class="pb" data-p="auto"><svg class="i"><use href="#i-gear"/></svg>Quiero automatizar algo</button>
+          <button class="pb" data-p="idea"><svg class="i"><use href="#i-bolt"/></svg>Tengo una idea y no sé por dónde empezar</button>
+        </div>
+        <label>Urgencia</label>
+        <div class="urg chips" id="urg">
+          <button class="chip" data-u="Puede esperar">Puede esperar</button>
+          <button class="chip on" data-u="Esta semana">Esta semana</button>
+          <button class="chip" data-u="Hoy, es urgente">Hoy, es urgente</button>
+        </div>
+        <label for="dDetail">Detalles (opcional)</label>
+        <textarea id="dDetail" placeholder="Qué pasó, desde cuándo, mensaje de error, link de tu web…"></textarea>
+      </div>
+      <div class="panel">
+        <h3>2. Qué hacer ahora mismo</h3>
+        <p class="sub" id="dTitle"></p>
+        <ol class="steps-list" id="dSteps"></ol>
+        <div class="warn" id="dWarn" hidden></div>
+        <div class="channels" style="grid-template-columns:1fr 1fr">
+          <button class="btn wa mag" id="dWa"><svg class="i"><use href="#i-wa"/></svg>Enviar diagnóstico</button>
+          <button class="btn ml mag" id="dMail"><svg class="i"><use href="#i-mail"/></svg>Por correo</button>
+        </div>
+        <p class="hint">Si los pasos no lo resuelven, envíamelo: llega con toda la información y empiezo más rápido.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <div class="kicker mono" style="margin-bottom:14px">Cómo trabajo</div>
+      <div class="process">
+        <div class="ps glow st"><span class="n">01</span><b>Me cuentas</b><span>Por WhatsApp, correo o llamada. Sin tecnicismos.</span></div>
+        <div class="ps glow st"><span class="n">02</span><b>Diagnóstico</b><span>Encuentro la causa real del problema.</span></div>
+        <div class="ps glow st"><span class="n">03</span><b>Plan y precio</b><span>Sabes qué haré, cuánto cuesta y cuándo está.</span></div>
+        <div class="ps glow st"><span class="n">04</span><b>Solución</b><span>Avances visibles; pruebas antes de entregar.</span></div>
+        <div class="ps glow st"><span class="n">05</span><b>Soporte</b><span>Te explico cómo usarlo y quedo pendiente.</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <div class="kicker mono" style="margin-bottom:14px">Problemas reales que ya resolví</div>
+      <div class="cases">
+        <div class="case glow st"><h4>FacturaPro 360 · Pymes</h4>
+          <div class="row"><span class="pr">Problema</span><span>Negocios que se quedan sin facturar cuando se cae el internet.</span></div>
+          <div class="row"><span class="so">Solución</span><span>Versión de escritorio offline + SaaS en la nube con datos aislados por empresa.</span></div>
+          <div class="row"><span class="re">Resultado</span><span>Se factura con o sin conexión, y cada empresa solo ve lo suyo.</span></div></div>
+        <div class="case glow st"><h4>CalzadoFlow Pro · Taller de calzado</h4>
+          <div class="row"><span class="pr">Problema</span><span>Nadie sabía en qué etapa iba cada pedido del taller.</span></div>
+          <div class="row"><span class="so">Solución</span><span>Tablero kanban de 8 etapas (corte a terminado), pensado para el celular en planta.</span></div>
+          <div class="row"><span class="re">Resultado</span><span>Control visual de la producción y de los pares por talla.</span></div></div>
+        <div class="case glow st"><h4>Oxigeno · Logística en salud</h4>
+          <div class="row"><span class="pr">Problema</span><span>Cilindros de oxígeno y equipos médicos difíciles de rastrear.</span></div>
+          <div class="row"><span class="so">Solución</span><span>Sistema multiempresa con evidencia fotográfica comprimida en el dispositivo.</span></div>
+          <div class="row"><span class="re">Resultado</span><span>Trazabilidad de cada activo sin saturar la base de datos.</span></div></div>
+        <div class="case glow st"><h4>Ultron · Ventas por WhatsApp</h4>
+          <div class="row"><span class="pr">Problema</span><span>Clientes que escriben fuera de horario y nadie les responde.</span></div>
+          <div class="row"><span class="so">Solución</span><span>Asesor con IA que presenta servicios, resuelve objeciones y ofrece demos.</span></div>
+          <div class="row"><span class="re">Resultado</span><span>Atención 24/7 y la conversación pasa a una persona cuando el cliente está listo.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORIAS -->
+  <section id="tutorias" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Tutorías</div><h2 class="scr">Te enseño lo que domino</h2></div>
+      <p>Programación, matemáticas y enfermería. Explicado claro, sin memorizar a ciegas.</p>
+    </div>
+    <div class="tut">
+      <div class="tc glow st" style="--t:#7c5cff">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-web"/></svg></span><h4>Programación</h4></div>
+        <p>De tu primer “hola mundo” a desplegar un proyecto real en internet.</p>
+        <div class="topics"><span>Lógica y algoritmos</span><span>Python</span><span>JavaScript / TypeScript</span><span>React y Node.js</span><span>Java</span><span>Bases de datos SQL</span><span>Git y GitHub</span><span>Proyectos de grado</span></div>
+        <button class="btn mag" data-tutor="Programación">Agendar clase</button>
+      </div>
+      <div class="tc glow st" style="--t:#00e1ff">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-sigma"/></svg></span><h4>Matemáticas</h4></div>
+        <p>Entender el porqué de cada paso para que dejes de temerle a los números.</p>
+        <div class="topics"><span>Aritmética y álgebra</span><span>Trigonometría</span><span>Cálculo diferencial e integral</span><span>Estadística y probabilidad</span><span>Matemática discreta</span><span>Preparación de parciales</span><span>Pruebas Saber / ICFES</span></div>
+        <button class="btn mag" data-tutor="Matemáticas">Agendar clase</button>
+      </div>
+      <div class="tc glow st" style="--t:#2ee6b6">
+        <div class="th"><span class="vi"><svg class="i"><use href="#i-heart"/></svg></span><h4>Enfermería</h4></div>
+        <p>De un enfermero profesional, con casos clínicos y la práctica que no viene en el libro.</p>
+        <div class="topics"><span>Cálculo de dosis y goteo</span><span>Farmacología</span><span>Proceso de Atención de Enfermería (PAE)</span><span>NANDA · NIC · NOC</span><span>Signos vitales y valoración</span><span>Preparación de prácticas</span></div>
+        <button class="btn mag" data-tutor="Enfermería">Agendar clase</button>
+      </div>
+    </div>
+    <div class="tut-how">
+      <div><b>Uno a uno</b><span>Virtual o presencial en Colombia</span></div>
+      <div><b>Tu ritmo</b><span>Repasamos hasta que quede claro</span></div>
+      <div><b>Material incluido</b><span>Ejercicios y resúmenes de cada clase</span></div>
+      <div><b>Colegio, universidad o trabajo</b><span>Nivelación, parciales o proyectos</span></div>
+    </div>
+  </section>
+
+  <!-- SALUD TEASER -->
+  <section class="reveal" style="padding-top:10px">
+    <div class="panel health-teaser">
+      <span class="hx"><svg><use href="#i-heart"/></svg></span>
+      <div>
+        <div class="kicker mono" style="color:#2ee6b6">Salud + Tecnología</div>
+        <h3>Enfermero profesional que programa</h3>
+        <p>Software clínico pensado desde el turno real, y herramientas de enfermería gratuitas: goteo, dosis, Glasgow, IMC y balance hídrico.</p>
+      </div>
+      <a class="btn hl mag" href="salud.html">Conocer más<svg class="i"><use href="#i-arrow"/></svg></a>
+      <svg class="ecg" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20h180l10-12 10 26 12-34 10 30 8-10h360"/></svg>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section id="redes" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Redes</div><h2 class="scr">Encuéntrame en</h2></div>
+      <p>Código, contenido y comunidad.</p>
+    </div>
+    <div class="links">
+      <a class="link glow st" style="--c:#e8ebf3" href="https://github.com/TakizawaXD" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-gh"/></svg></span>
+        <span class="tx"><b>GitHub</b><span id="ghLinkSub">@TakizawaXD</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#0a66c2" href="https://www.linkedin.com/in/andresmontalvoo/" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-in"/></svg></span>
+        <span class="tx"><b>LinkedIn</b><span>/in/andresmontalvoo</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#e1306c" href="https://www.instagram.com/a.montalvoxd/" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-ig"/></svg></span>
+        <span class="tx"><b>Instagram</b><span>@a.montalvoxd</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#cfd3dc" href="https://x.com/TakisawaSouls" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-x"/></svg></span>
+        <span class="tx"><b>X · Takizawa Code</b><span>@TakisawaSouls</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <button class="link glow st" style="--c:#5865f2" data-copy="takizawa0284" data-msg="Usuario de Discord copiado">
+        <span class="ic"><svg><use href="#i-dc"/></svg></span>
+        <span class="tx"><b>Discord</b><span>takizawa0284 · clic para copiar</span></span><svg class="i go"><use href="#i-copy"/></svg></button>
+      <a class="link glow st" style="--c:#25d366" href="https://wa.me/573152738241" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-wa"/></svg></span>
+        <span class="tx"><b>WhatsApp</b><span>+57 315 273 8241</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#229ed9" href="https://t.me/+573152738241" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-tg"/></svg></span>
+        <span class="tx"><b>Telegram</b><span>+57 315 273 8241</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#ea4335" href="mailto:andresmontalvo2222@gmail.com">
+        <span class="ic"><svg><use href="#i-mail"/></svg></span>
+        <span class="tx"><b>Correo</b><span>andresmontalvo2222@gmail.com</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <a class="link glow st" style="--c:#ffc439" href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener">
+        <span class="ic"><svg><use href="#i-pp"/></svg></span>
+        <span class="tx"><b>PayPal · Donaciones</b><span>paypal.me/takizawa23</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Contacto</div><h2 class="scr">Escríbeme directo</h2></div>
+      <p>WhatsApp, Telegram, correo o Discord.</p>
+    </div>
+    <div class="contact">
+      <div class="panel">
+        <h3>Cuéntame tu idea</h3>
+        <p class="sub">Arma el mensaje aquí y envíalo por el canal que prefieras. Llega directo a mí.</p>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" placeholder="¿Cómo te llamas?" autocomplete="name">
+        <label>¿Qué necesitas?</label>
+        <div class="chips" id="tipo">
+          <button type="button" class="chip on">Página o app web</button>
+          <button type="button" class="chip">Sistema SaaS / ERP</button>
+          <button type="button" class="chip">Bot de WhatsApp con IA</button>
+          <button type="button" class="chip">Ciberseguridad</button>
+          <button type="button" class="chip">Videojuego</button>
+          <button type="button" class="chip">Tutoría</button>
+          <button type="button" class="chip">Otro</button>
+        </div>
+        <label for="msg">Mensaje</label>
+        <textarea id="msg" placeholder="Describe brevemente tu proyecto, plazos y presupuesto aproximado."></textarea>
+        <div class="channels">
+          <button class="btn wa mag" id="sendWa"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</button>
+          <button class="btn tg mag" id="sendTg"><svg class="i"><use href="#i-tg"/></svg>Telegram</button>
+          <button class="btn ml mag" id="sendMail"><svg class="i"><use href="#i-mail"/></svg>Correo</button>
+        </div>
+        <p class="hint">Telegram no admite mensajes precargados: el texto se copia y solo tienes que pegarlo.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Contacto rápido</h3>
+        <p class="sub">Un clic y estás en el chat.</p>
+        <div class="quick">
+          <div class="qrow">
+            <span class="ic" style="background:rgba(37,211,102,.15);color:#25d366"><svg><use href="#i-wa"/></svg></span>
+            <span class="tx"><b>WhatsApp</b><span class="mono">+57 315 273 8241</span></span>
+            <a class="mini" href="https://wa.me/573152738241?text=Hola%20Andr%C3%A9s%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20contigo." target="_blank" rel="noopener">Abrir chat</a>
+          </div>
+          <div class="qrow">
+            <span class="ic" style="background:rgba(34,158,217,.15);color:#229ed9"><svg><use href="#i-tg"/></svg></span>
+            <span class="tx"><b>Telegram</b><span class="mono">+57 315 273 8241</span></span>
+            <a class="mini" href="https://t.me/+573152738241" target="_blank" rel="noopener">Abrir chat</a>
+          </div>
+          <div class="qrow">
+            <span class="ic" style="background:rgba(234,67,53,.15);color:#ea4335"><svg><use href="#i-mail"/></svg></span>
+            <span class="tx"><b>Correo</b><span class="mono">andresmontalvo2222@gmail.com</span></span>
+            <button class="mini" data-copy="andresmontalvo2222@gmail.com" data-msg="Correo copiado">Copiar</button>
+          </div>
+          <div class="qrow">
+            <span class="ic" style="background:rgba(88,101,242,.15);color:#5865f2"><svg><use href="#i-dc"/></svg></span>
+            <span class="tx"><b>Discord</b><span class="mono">takizawa0284</span></span>
+            <button class="mini" data-copy="takizawa0284" data-msg="Usuario de Discord copiado">Copiar</button>
+          </div>
+          <div class="qrow">
+            <span class="ic" style="background:rgba(10,102,194,.15);color:#3b8fe0"><svg><use href="#i-in"/></svg></span>
+            <span class="tx"><b>LinkedIn</b><span>Propuestas laborales</span></span>
+            <a class="mini" href="https://www.linkedin.com/in/andresmontalvoo/" target="_blank" rel="noopener">Conectar</a>
+          </div>
+        </div>
+        <div class="bot"><svg class="i"><use href="#i-cpu"/></svg><span><b>Ultron</b>, mi asesor comercial con IA, puede contestarte por WhatsApp fuera de horario: te presenta los servicios, resuelve dudas y te pasa conmigo cuando quieras arrancar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDAD -->
+  <section id="actividad" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">En vivo</div><h2 class="scr">Lo que estoy programando</h2></div>
+      <p>Actividad pública de mi GitHub, en tiempo real.</p>
+    </div>
+    <div class="term">
+      <div class="term-bar mono"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">takizawa@github:~$ tail -f actividad.log</span><span class="live">EN VIVO</span></div>
+      <div class="term-body mono" id="feed"><div class="ev"><span class="when">…</span><span class="what">Conectando con GitHub<span class="caret"></span></span></div></div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Proyectos</div><h2 class="scr">Lo que he construido</h2></div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all">Todos</button>
+        <button class="chip" data-f="new">Recientes</button>
+        <button class="chip" data-f="saas">SaaS y web</button>
+        <button class="chip" data-f="ia">IA y bots</button>
+        <button class="chip" data-f="sec">Ciberseguridad</button>
+        <button class="chip" data-f="game">Juegos</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn mag" id="moreBtn" hidden></button></div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Stack</div><h2 class="scr">En números</h2></div>
+      <p id="statsNote">Datos en vivo de mi GitHub.</p>
+    </div>
+    <div class="stats">
+      <div class="stat glow st"><b class="grad" data-count="85">0</b><span>repositorios públicos</span></div>
+      <div class="stat glow st"><b class="grad" data-count="12" data-suf="+">0</b><span>proyectos desplegados</span></div>
+      <div class="stat glow st"><b class="grad" data-count="2022" data-from="2000">2000</b><span>programando en GitHub desde</span></div>
+      <div class="stat glow st"><b class="grad" data-count="11">0</b><span>lenguajes usados</span></div>
+    </div>
+    <div class="panel">
+      <div class="langs" id="langbar"></div>
+      <div class="legend" id="legend"></div>
+      <div class="marquee"><div class="track" id="mq1"></div></div>
+      <div class="marquee rev"><div class="track" id="mq2"></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker mono">Preguntas frecuentes</div><h2 class="scr">Antes de contratarme</h2></div>
+    </div>
+    <div class="faq">
+      <details><summary>¿Trabajas de forma remota?</summary><p>Sí. Trabajo desde Colombia con clientes de cualquier ciudad y de LATAM. Las reuniones son por videollamada o WhatsApp.</p></details>
+      <details><summary>¿Cuánto tarda un proyecto?</summary><p>Un error puntual se suele resolver en horas o pocos días. Una página web, de una a dos semanas. Un sistema a medida depende del alcance; antes de empezar te entrego un plan con fechas.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Se acuerda por etapas: un anticipo para empezar y el resto contra entregas. Así siempre ves avances antes de pagar lo siguiente.</p></details>
+      <details><summary>¿Qué pasa si algo falla después de la entrega?</summary><p>Cada proyecto incluye un periodo de soporte para corregir errores. Después puedes contratar soporte mensual o por incidente.</p></details>
+      <details><summary>No sé nada de tecnología, ¿igual me sirves?</summary><p>Justamente. Te explico todo en lenguaje sencillo y te dejo el sistema listo para usar, con capacitación incluida.</p></details>
+      <details><summary>¿El código y los datos son míos?</summary><p>Sí. Al terminar te entrego el código, los accesos y la documentación. Tus datos son tuyos.</p></details>
+    </div>
+  </section>
+
+  <!-- DONAR -->
+  <section id="donar" class="reveal">
+    <div class="panel donate">
+      <div>
+        <div class="kicker mono">Apoyo</div>
+        <h3 class="scr">¿Te sirvió alguno de mis proyectos?</h3>
+        <p>Muchos de mis proyectos son de código abierto. Si alguno te ayudó, puedes apoyarme con una donación: cada aporte se va a servidores, dominios y más horas de código libre.</p>
+      </div>
+      <a class="btn pp mag" href="https://www.paypal.com/paypalme/takizawa23" target="_blank" rel="noopener"><svg class="i"><use href="#i-pp"/></svg>Donar con PayPal</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Andrés Montalvo · Takizawa · TAKER — Transformamos ideas en soluciones digitales.</span>
+    <span><a href="mailto:andresmontalvo2222@gmail.com">andresmontalvo2222@gmail.com</a> · <span class="mono">Hecho en Colombia</span></span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573152738241" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const USER = "TakizawaXD";
+const PHONE = "573152738241";
+const EMAIL = "andresmontalvo2222@gmail.com";
+const GH = `https://github.com/${USER}/`;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rtf = new Intl.RelativeTimeFormat("es", {numeric:"auto"});
+function ago(d){ const s=(new Date(d)-Date.now())/1000; for(const [u,v] of [["year",31536000],["month",2592000],["week",604800],["day",86400],["hour",3600],["minute",60]]) if(Math.abs(s)>=v) return rtf.format(Math.round(s/v),u); return "justo ahora"; }
+
+/* ===================== PROYECTOS DESTACADOS ===================== */
+const curated = [
+  {n:"Eryndor: El Ascenso del Mortal", c:"game", d:"Action-RPG de mundo abierto en pixel art, vista superior. Versión 1.0.2 con descarga pública.", s:["Unity 6","C#","Python"], r:"ERYNDOR-El-Ascenso-del-Mortal", l:"https://eryndor-mu.vercel.app", lt:"Descargar"},
+  {n:"Ultron · Bot comercial", c:"ia", d:"Asesor de ventas con IA en WhatsApp: presenta servicios, maneja objeciones, ofrece demos y te pasa la conversación. Con panel web.", s:["Node.js","WhatsApp","IA"], r:"ultron-whatsapp-bot"},
+  {n:"Etho Multi-Bot Hub", c:"ia", d:"Plataforma de WhatsApp multi-instancia con panel SaaS ejecutivo, IA y sincronización en la nube.", s:["Baileys","Supabase","SQLite"], r:"etho-bot"},
+  {n:"SQL LAB", c:"saas", d:"Laboratorio y academia de PostgreSQL que corre 100% en el navegador con WebAssembly e IndexedDB.", s:["TypeScript","WASM","PostgreSQL"], r:"SQLAB"},
+  {n:"FacturaPro 360", c:"saas", d:"Facturación e inventario para pymes: escritorio offline y SaaS multiempresa con aislamiento por tenant (RLS).", s:["TypeScript","Supabase","RLS"], r:"SAAS"},
+  {n:"UTS DUTS", c:"saas", d:"Ecosistema de méritos y moneda virtual para las Unidades Tecnológicas de Santander.", s:["Java","Spring Boot","REST"], r:"uts-duts-plataforma"},
+  {n:"Velox", c:"saas", d:"SaaS de logística empresarial multi-tenant, en tiempo real.", s:["TypeScript","Realtime"], r:"Velox"},
+  {n:"Oxigeno", c:"saas", d:"Sistema operativo logístico para salud: control de cilindros de oxígeno y activos médicos con evidencia fotográfica.", s:["TypeScript","Multi-tenant"], r:"Oxigeno"},
+  {n:"Portal Escolar ERP", c:"saas", d:"ERP escolar multi-institución: alumnos, notas, asistencia, comunicados y marca personalizable.", s:["PHP","SQLite"], r:"escuelas"},
+  {n:"CalzadoFlow Pro", c:"saas", d:"Control de producción en tiempo real para talleres de calzado, con kanban de 8 etapas.", s:["TypeScript","Mobile-first"], r:"CalzadoFlow-Pro"},
+  {n:"NovaSphere", c:"saas", d:"Red social con chat en tiempo real, notas de voz, encuestas y estética cyberpunk.", s:["TypeScript","Realtime"], r:"Nova"},
+  {n:"Pandora Prime", c:"sec", d:"Suite de ciberseguridad: panel de pentesting y War Room multi-agente de IA.", s:["Python","IA","Pentesting"], r:"Pandora"},
+  {n:"Indra Infinity Security", c:"sec", d:"Plataforma híbrida de ciberseguridad: Blue, Red y Purple Team en un solo sistema.", s:["Python"], r:"Indra"},
+  {n:"Armagedon", c:"sec", d:"Convierte tu agente de programación con IA en un cazador de vulnerabilidades: recon, explotación y reporte.", s:["TypeScript","Agentes IA"], r:"Armagedon"},
+  {n:"NetSuite Pro", c:"sec", d:"Calculadora IPv4/VLSM y simulador visual de topologías Cisco que funciona en el navegador.", s:["JavaScript","Redes"], r:"IpConfig"},
+  {n:"Proyecto Osiris", c:"ia", d:"Entorno de orquestación de agentes de IA con más de 1.480 habilidades técnicas.", s:["Python","Agentes IA"], r:"Osiris"},
+  {n:"J.A.R.V.I.S.", c:"ia", d:"Asistente personal autónomo controlable desde WhatsApp Cloud API, con generación de interfaces al vuelo.", s:["Python","WhatsApp API"], r:"Jarvis"},
+  {n:"SmartExcel Architect", c:"ia", d:"Hoja de cálculo de escritorio con motor de fórmulas moderno (LAMBDA, LET, MAP…).", s:["C#",".NET 9","WPF"], r:"Excel-IA"},
+  {n:"HoyoHub", c:"game", d:"Portal de la comunidad El Gremio del Viajero: builds y catálogo de Genshin, Star Rail y ZZZ. PWA offline.", s:["JavaScript","PWA"], r:"HoyoHub"},
+];
+const curatedSet = new Set(curated.map(p => p.r.toLowerCase()));
+// Repos que no se muestran automáticamente
+const HIDDEN = new Set([USER.toLowerCase(), "roblox-hack"]);
+const NEW_DAYS = 45;
+let expanded = false, filter = "all";
+
+function guessCat(r){
+  const t = `${r.name} ${r.description||""} ${(r.topics||[]).join(" ")}`.toLowerCase();
+  if (/sec|hack|pentest|cyber|exploit|red.?team|vuln|ip|red(es)?\b/.test(t)) return "sec";
+  if (/bot|ia\b|ai\b|llm|gpt|agent|jarvis|chat|embedding|ml\b|neural/.test(t)) return "ia";
+  if (/game|juego|unity|rpg|level|gamer|hoyo|lol/.test(t) || r.language==="C#" && /game/.test(t)) return "game";
+  return "saas";
+}
+const pretty = n => n.replace(/[-_]+/g," ").replace(/\b\w/g, c => c.toUpperCase()).trim();
+
+function card(p){
+  const badge = p.isNew ? '<span class="badge new">Nuevo</span>' : p.l ? '<span class="badge live">En línea</span>' : '<span class="badge">Código</span>';
+  const meta = [];
+  if (p.pushed) meta.push(`Actualizado ${ago(p.pushed)}`);
+  if (p.stars) meta.push(`${p.stars} estrella${p.stars>1?"s":""}`);
+  return `<article class="proj glow${p.extra?" extra":""}" data-c="${p.c}" data-new="${p.isNew?1:0}">
+    <div class="top"><h4 title="${esc(p.n)}">${esc(p.n)}</h4>${badge}</div>
+    <p>${esc(p.d)}</p>
+    <div class="stack">${p.s.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    ${meta.length ? `<div class="meta mono">${meta.join(" · ")}</div>` : ""}
+    <div class="acts">
+      ${p.l ? `<a href="${esc(p.l)}" target="_blank" rel="noopener">${p.lt||"Ver demo"} ↗</a>` : ""}
+      <a href="${GH+encodeURIComponent(p.r)}" target="_blank" rel="noopener">Repositorio ↗</a>
+    </div>
+  </article>`;
+}
+
+function renderProjects(repos){
+  let list = curated.map(p => ({...p}));
+  let extras = [];
+  if (repos){
+    const byName = Object.fromEntries(repos.map(r => [r.name.toLowerCase(), r]));
+    list.forEach(p => { const r = byName[p.r.toLowerCase()]; if (r){ p.l = p.l || r.homepage || ""; p.pushed = r.pushed_at; p.stars = r.stargazers_count; } });
+    const now = Date.now();
+    const auto = repos.filter(r => !r.fork && !r.archived && !curatedSet.has(r.name.toLowerCase()) && !HIDDEN.has(r.name.toLowerCase()))
+      .map(r => ({ n: pretty(r.name), r: r.name, c: guessCat(r),
+        d: r.description || `Repositorio en ${r.language || "desarrollo"}. Entra al código para ver los detalles.`,
+        s: [r.language, ...(r.topics||[]).slice(0,2)], l: r.homepage || "", pushed: r.pushed_at, stars: r.stargazers_count,
+        created: r.created_at, isNew: (now - new Date(r.created_at)) / 864e5 <= NEW_DAYS }));
+    const fresh = auto.filter(a => a.isNew).sort((a,b) => new Date(b.created) - new Date(a.created));
+    extras = auto.filter(a => !a.isNew).sort((a,b) => new Date(b.pushed) - new Date(a.pushed)).map(a => ({...a, extra:true}));
+    list = [...fresh, ...list];
+  }
+  $("#grid").innerHTML = [...list, ...extras].map(card).join("");
+  const mb = $("#moreBtn");
+  if (extras.length){ mb.hidden = false; mb.textContent = expanded ? "Ver menos" : `Ver ${extras.length} repositorios más`; }
+  const nNew = list.filter(p => p.isNew).length;
+  $('[data-f="new"]').innerHTML = `Recientes${nNew?`<span class="n">${nNew}</span>`:""}`;
+  applyFilter();
+  bindCards();
+}
+function applyFilter(){
+  $$(".proj").forEach(p => {
+    const isExtra = p.classList.contains("extra");
+    const okF = filter==="all" || (filter==="new" ? p.dataset.new==="1" : p.dataset.c===filter);
+    p.classList.toggle("hide", !okF || (isExtra && !expanded && filter==="all"));
+  });
+}
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if(!b) return;
+  $$("#filters .chip").forEach(c => c.classList.toggle("on", c===b));
+  filter = b.dataset.f; applyFilter();
+});
+$("#moreBtn").addEventListener("click", () => { expanded = !expanded; renderProjects(window.__repos); });
+
+/* ===================== GITHUB EN VIVO ===================== */
+const CACHE_KEY = "tkz_gh_v1", TTL = 10*60*1000;
+async function ghFetch(path){
+  const r = await fetch(`https://api.github.com${path}`, {headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function loadGitHub(force){
+  let cache = null;
+  try { cache = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch {}
+  if (!force && cache && Date.now() - cache.t < TTL) return cache.d;
+  try {
+    const [user, events] = await Promise.all([ghFetch(`/users/${USER}`), ghFetch(`/users/${USER}/events/public?per_page=40`)]);
+    let repos = [], page = 1;
+    while (true){ const b = await ghFetch(`/users/${USER}/repos?per_page=100&page=${page}&sort=pushed`); repos = repos.concat(b); if (b.length < 100 || page > 5) break; page++; }
+    const d = {user, repos, events};
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), d})); } catch {}
+    return d;
+  } catch(e){ return cache ? cache.d : null; }
+}
+
+const LCOL = {TypeScript:"#3178c6",Python:"#3572A5",JavaScript:"#f1e05a",Java:"#b07219",HTML:"#e34c26",CSS:"#663399","C#":"#178600","C++":"#f34b7d",PHP:"#4F5D95","Jupyter Notebook":"#DA5B0B",CMake:"#DA3434"};
+function renderLangs(repos){
+  const cnt = {};
+  repos.filter(r=>!r.fork && r.language).forEach(r => cnt[r.language] = (cnt[r.language]||0)+1);
+  let arr = Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const top = arr.slice(0,6), rest = arr.slice(6).reduce((a,x)=>a+x[1],0);
+  if (rest) top.push(["Otros", rest]);
+  const tot = top.reduce((a,x)=>a+x[1],0) || 1;
+  $("#langbar").innerHTML = top.map(([l,n])=>`<span style="width:${n/tot*100}%;background:${LCOL[l]||"#5c6378"}" title="${esc(l)}"></span>`).join("");
+  $("#legend").innerHTML = top.map(([l,n])=>`<span><i style="background:${LCOL[l]||"#5c6378"}"></i>${esc(l)} ${Math.round(n/tot*100)}%</span>`).join("");
+  return Object.keys(cnt).length;
+}
+
+function evLine(e){
+  const repo = e.repo.name.replace(`${USER}/`, ""), url = GH + repo;
+  const R = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(repo)}</a>`;
+  const p = e.payload || {};
+  switch(e.type){
+    case "PushEvent": {
+      const n = p.size ?? (p.commits||[]).length, msg = (p.commits||[]).slice(-1)[0]?.message?.split("\n")[0];
+      return `<span class="k">push</span> ${R}${n?` · ${n} commit${n>1?"s":""}`:""}${msg?` <span class="msg">— ${esc(msg.slice(0,90))}</span>`:""}`; }
+    case "CreateEvent": return p.ref_type==="repository" ? `<span class="k c">nuevo repo</span> ${R}` : `<span class="k c">nueva ${p.ref_type==="branch"?"rama":esc(p.ref_type)}</span> ${esc(p.ref||"")} en ${R}`;
+    case "WatchEvent": return `<span class="k s">estrella</span> a ${R}`;
+    case "PullRequestEvent": return `<span class="k p">PR ${p.action==="opened"?"abierto":esc(p.action)}</span> ${R} <span class="msg">— ${esc((p.pull_request?.title||"").slice(0,80))}</span>`;
+    case "IssuesEvent": return `<span class="k p">issue ${esc(p.action)}</span> ${R} <span class="msg">— ${esc((p.issue?.title||"").slice(0,80))}</span>`;
+    case "ReleaseEvent": return `<span class="k c">release</span> ${esc(p.release?.tag_name||"")} de ${R}`;
+    case "ForkEvent": return `<span class="k s">fork</span> de ${R}`;
+    case "PublicEvent": return `<span class="k c">publicó</span> ${R}`;
+    case "DeleteEvent": return `<span class="k">eliminó ${p.ref_type==="branch"?"rama":esc(p.ref_type)}</span> en ${R}`;
+    default: return `<span class="k">${esc(e.type.replace("Event","").toLowerCase())}</span> ${R}`;
+  }
+}
+function renderFeed(events){
+  const f = $("#feed");
+  if (!events || !events.length){ f.innerHTML = `<div class="ev"><span class="when">—</span><span class="what">No pude leer la actividad ahora. Mírala en <a href="https://github.com/${USER}" target="_blank" rel="noopener">github.com/${USER}</a></span></div>`; return; }
+  f.innerHTML = [...events].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,14).map((e,i)=>`<div class="ev" style="animation-delay:${i*90}ms"><span class="when">${esc(ago(e.created_at))}</span><span class="what">${evLine(e)}</span></div>`).join("")
+    + `<div class="ev" style="animation-delay:${14*90}ms"><span class="when">ahora</span><span class="what">esperando el próximo commit<span class="caret"></span></span></div>`;
+}
+
+let feedShown = false, ghData = null;
+async function refresh(force){
+  const d = await loadGitHub(force);
+  if (!d){ $("#lastPush").lastChild.textContent = "GitHub no disponible ahora"; renderFeed(null); renderProjects(null); renderLangsFallback(); return; }
+  ghData = d; window.__repos = d.repos;
+  const own = d.repos.filter(r => !r.fork && r.name !== USER);
+  const last = [...own].sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at))[0];
+  if (last) $("#lastPush").lastChild.textContent = ` Último push ${ago(last.pushed_at)} · ${last.name}`;
+  $("#nowWorking").textContent = [...own].sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at)).slice(0,3).map(r=>r.name).join(" · ");
+  $("#ghLinkSub").textContent = `@${USER} · ${d.user.public_repos} repos`;
+  renderProjects(d.repos);
+  const nl = renderLangs(d.repos);
+  setCount($('[data-count="85"],[data-k="repos"]'), d.user.public_repos, "repos");
+  setCount($('[data-count="12"],[data-k="live"]'), own.filter(r=>r.homepage).length, "live");
+  setCount($('[data-count="2022"],[data-k="year"]'), new Date(d.user.created_at).getFullYear(), "year");
+  setCount($('[data-count="11"],[data-k="langs"]'), nl, "langs");
+  if (feedShown || $("#actividad").classList.contains("in")) renderFeed(d.events); else pendingFeed = d.events;
+}
+let pendingFeed = null;
+function renderLangsFallback(){
+  const fb = [["TypeScript",24],["Python",16],["JavaScript",9],["Java",7],["HTML",6],["C#",2],["Otros",6]];
+  $("#langbar").innerHTML = fb.map(([l,n])=>`<span style="width:${n/70*100}%;background:${LCOL[l]||"#5c6378"}"></span>`).join("");
+  $("#legend").innerHTML = fb.map(([l,n])=>`<span><i style="background:${LCOL[l]||"#5c6378"}"></i>${l} ${Math.round(n/70*100)}%</span>`).join("");
+}
+
+/* ===================== CONTADORES ===================== */
+function animateCount(el){
+  const to = +el.dataset.count, from = el.dataset.shown ? +el.dataset.shown : +(el.dataset.from||0), suf = el.dataset.suf||"";
+  if (RM){ el.textContent = to + suf; el.dataset.shown = to; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(t){ const k = Math.min(1,(t-t0)/dur), v = Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    el.textContent = v + suf; if (k<1) requestAnimationFrame(step); else el.dataset.shown = to; })(t0);
+}
+function setCount(el, v, key){ if(!el) return; el.dataset.k = key; el.dataset.count = v; if (el.dataset.seen) animateCount(el); }
+const cio = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; cio.unobserve(e.target); e.target.dataset.seen = 1; animateCount(e.target); }), {threshold:.5});
+$$("[data-count]").forEach(el => cio.observe(el));
+
+/* ===================== CONTACTO ===================== */
+let tipo = "Página o app web";
+$("#tipo").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  $$("#tipo .chip").forEach(c => c.classList.toggle("on", c===b)); tipo = b.textContent;
+});
+function compose(){
+  const n = $("#nombre").value.trim(), m = $("#msg").value.trim();
+  return `Hola Andrés${n ? `, soy ${n}` : ""}. Te escribo desde tu página.\n\nNecesito: ${tipo}${m ? `\nDetalle: ${m}` : ""}`;
+}
+$("#sendWa").onclick = () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(compose())}`, "_blank", "noopener");
+$("#sendTg").onclick = async () => { await copy(compose(), "Mensaje copiado. Pégalo en Telegram"); window.open(`https://t.me/+${PHONE}`, "_blank", "noopener"); };
+$("#sendMail").onclick = () => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Proyecto: "+tipo)}&body=${encodeURIComponent(compose())}`; };
+
+const toast = $("#toast");
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); } catch { const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(copy.t); copy.t = setTimeout(()=>toast.classList.remove("show"), 2200);
+}
+$$("[data-copy]").forEach(el => el.addEventListener("click", () => copy(el.dataset.copy, el.dataset.msg)));
+
+/* ===================== RELOJ / DISPONIBILIDAD ===================== */
+function clock(){
+  const now = new Date();
+  const h = +now.toLocaleString("en-US",{timeZone:"America/Bogota",hour:"numeric",hour12:false}) % 24;
+  const time = now.toLocaleTimeString("es-CO",{timeZone:"America/Bogota",hour:"2-digit",minute:"2-digit"});
+  const on = h >= 8 && h < 22;
+  $("#clock").textContent = `${time} en Colombia · ${on ? "Disponible ahora" : "Respondo en la mañana"}`;
+  $("#dot").classList.toggle("off", !on); $("#avStatus").classList.toggle("off", !on);
+}
+clock(); setInterval(clock, 20000);
+
+/* ===================== TEXTO VIVO ===================== */
+const roles = ["Full-Stack Developer","Creador de bots de WhatsApp con IA","Arquitecto de plataformas SaaS","Entusiasta de la ciberseguridad","Game dev indie · Eryndor","Enfermero profesional · Health Tech","Tutor de programación, matemáticas y enfermería","Solucionador de problemas"];
+const typed = $("#typed");
+if (RM) typed.textContent = roles[0];
+else { let r=0,i=0,del=false; (function tick(){ const w=roles[r]; typed.textContent=w.slice(0,i);
+  if(!del&&i<w.length){i++;setTimeout(tick,55+Math.random()*40)} else if(!del){del=true;setTimeout(tick,1700)}
+  else if(i>0){i--;setTimeout(tick,28)} else {del=false;r=(r+1)%roles.length;setTimeout(tick,300)} })(); }
+
+const GLYPHS = "!<>-_\\/[]{}=+*^?#01ABCDEFXYZ";
+function scramble(el){
+  if (RM) return; const final = el.dataset.text || el.textContent; el.dataset.text = final;
+  if (el._run) cancelAnimationFrame(el._run); let f = 0; const total = final.length * 2 + 12;
+  (function step(){ el.textContent = [...final].map((ch,i) => ch===" " ? " " : (f/2 > i+4 ? ch : GLYPHS[Math.random()*GLYPHS.length|0])).join("");
+    if (f++ < total) el._run = requestAnimationFrame(step); else el.textContent = final; })();
+}
+$$("#name .scr").forEach(scramble);
+$("#name").addEventListener("mouseenter", () => $$("#name .scr").forEach(scramble));
+
+/* ===================== FONDO DE PARTÍCULAS ===================== */
+const cv = $("#bg"), cx = cv.getContext("2d"); let W,H,DPR,pts=[],sparks=[]; const mouse = {x:-9999,y:-9999};
+function size(){ DPR=Math.min(devicePixelRatio||1,2); W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR;
+  cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+  const n=Math.min(100,Math.floor(innerWidth*innerHeight/14000));
+  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45*DPR,vy:(Math.random()-.5)*.45*DPR,r:(Math.random()*1.2+.8)*DPR})); }
+size(); addEventListener("resize", size);
+function draw(){
+  cx.clearRect(0,0,W,H); const D=135*DPR, M=170*DPR;
+  for(const p of pts){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+    const dx=p.x-mouse.x, dy=p.y-mouse.y, dm=Math.hypot(dx,dy);
+    if(dm<M&&dm>0){ p.x+=dx/dm*1.4; p.y+=dy/dm*1.4;
+      cx.strokeStyle=`rgba(0,225,255,${.35*(1-dm/M)})`; cx.lineWidth=DPR; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(mouse.x,mouse.y); cx.stroke(); }
+    cx.fillStyle="rgba(160,175,255,.65)"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); }
+  for(let a=0;a<pts.length;a++) for(let b=a+1;b<pts.length;b++){ const dx=pts[a].x-pts[b].x, dy=pts[a].y-pts[b].y; if(Math.abs(dx)>D||Math.abs(dy)>D) continue;
+    const d=Math.hypot(dx,dy); if(d<D){ cx.strokeStyle=`rgba(124,92,255,${.24*(1-d/D)})`; cx.lineWidth=DPR; cx.beginPath(); cx.moveTo(pts[a].x,pts[a].y); cx.lineTo(pts[b].x,pts[b].y); cx.stroke(); } }
+  sparks = sparks.filter(s => s.life > 0);
+  for(const s of sparks){ s.x+=s.vx; s.y+=s.vy; s.vy+=.06*DPR; s.vx*=.98; s.life-=1;
+    cx.fillStyle=`hsla(${s.h},100%,65%,${s.life/60})`; cx.beginPath(); cx.arc(s.x,s.y,2*DPR,0,7); cx.fill(); }
+  requestAnimationFrame(draw);
+}
+if (!RM) draw();
+addEventListener("pointerdown", e => { if (RM) return; for(let i=0;i<22;i++){ const a=Math.random()*Math.PI*2, v=(Math.random()*4+1.5)*DPR;
+  sparks.push({x:e.clientX*DPR,y:e.clientY*DPR,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:40+Math.random()*25,h:Math.random()<.5?255:190}); } });
+
+/* ===================== CURSOR, LUZ, TILT, MAGNÉTICO ===================== */
+const spot = $("#spot"), cur = $("#cur"); let cxp=-100, cyp=-100, tx=-100, ty=-100;
+addEventListener("pointermove", e => {
+  mouse.x=e.clientX*DPR; mouse.y=e.clientY*DPR; tx=e.clientX; ty=e.clientY;
+  spot.style.left=e.clientX+"px"; spot.style.top=e.clientY+"px";
+  cur.classList.toggle("big", !!(e.target.closest && e.target.closest("a,button,input,textarea")));
+});
+addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+(function follow(){ cxp += (tx-cxp)*.18; cyp += (ty-cyp)*.18; cur.style.left=cxp+"px"; cur.style.top=cyp+"px"; requestAnimationFrame(follow); })();
+
+function bindCards(){
+  $$(".glow").forEach(c => { if (c._b) return; c._b = 1;
+    c.addEventListener("pointermove", e => { const r=c.getBoundingClientRect();
+      c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");
+      if (RM || !c.classList.contains("proj")) return;
+      const rx=((e.clientY-r.top)/r.height-.5)*-9, ry=((e.clientX-r.left)/r.width-.5)*9;
+      c.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`; });
+    c.addEventListener("pointerleave", () => { c.style.transform=""; });
+  });
+}
+$$(".mag").forEach(b => {
+  b.addEventListener("pointermove", e => { if (RM) return; const r=b.getBoundingClientRect();
+    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`; });
+  b.addEventListener("pointerleave", () => b.style.transform="");
+});
+
+/* ===================== APARICIÓN AL HACER SCROLL ===================== */
+$$(".reveal").forEach(sec => sec.querySelectorAll(".st").forEach((el,i) => el.style.transitionDelay = Math.min(i*70,900)+"ms"));
+const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; io.unobserve(e.target);
+  e.target.classList.add("in"); e.target.querySelectorAll("h2.scr,h3.scr").forEach(scramble);
+  if (e.target.id==="actividad"){ feedShown = true; if (pendingFeed){ renderFeed(pendingFeed); pendingFeed=null; } } }), {threshold:.12});
+$$(".reveal").forEach(el => io.observe(el));
+
+const prog = $("#progress");
+addEventListener("scroll", () => { prog.style.width = (scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"; }, {passive:true});
+
+/* ===================== STACK MARQUEE ===================== */
+const t1 = ["TypeScript","React","Next.js","React Native","Node.js","Angular","Tailwind","Vite","Express","Spring Boot"];
+const t2 = ["Python","Java","C# · .NET","Unity 6","PHP","PostgreSQL","Supabase","MongoDB","SQLite","AWS","Vercel","WhatsApp API","Agentes de IA","LLMs"];
+$("#mq1").innerHTML = [...t1,...t1].map(x=>`<span>${x}</span>`).join("");
+$("#mq2").innerHTML = [...t2,...t2].map(x=>`<span>${x}</span>`).join("");
+
+
+/* ===================== DIAGNÓSTICO ===================== */
+const DIAG = {
+  down:{t:"Tu página no carga",s:["Ábrela desde los datos del celular: si ahí carga, el problema es tu red.","Revisa si el dominio o el certificado SSL vencieron (correo del proveedor, aviso de 'no seguro').","Entra al panel del hosting: pagos pendientes, límites de uso o servicio suspendido.","¿Hubo un cambio o despliegue reciente? Volver a la versión anterior suele levantarla."]},
+  slow:{t:"Tu sitio va lento",s:["Mide la velocidad en PageSpeed Insights y guarda el resultado.","Revisa el peso de las imágenes: deben estar comprimidas (WebP) y en el tamaño justo.","Si carga datos, puede faltar caché o índices en la base de datos.","Confirma que tu plan de hosting aguanta las visitas que tienes."]},
+  error:{t:"Error o pantalla en blanco",s:["Copia el mensaje exacto y anota la hora en que ocurrió.","Abre la consola del navegador (F12 › Consola) y toma captura de lo rojo.","Prueba en otro navegador o en modo incógnito.","Anota qué cambió antes del error: actualización, plugin, despliegue."]},
+  bot:{t:"El bot de WhatsApp no responde",s:["Revisa si la sesión se desconectó: puede que haya que escanear el QR otra vez.","Confirma que el servidor o el PC donde corre el bot sigue encendido.","Si usas la API oficial, verifica que el token no haya vencido.","Mira si WhatsApp limitó el número por enviar demasiados mensajes."]},
+  db:{t:"Datos perdidos o base de datos fallando",s:["Deja de escribir en la base de datos: cada cambio puede sobrescribir lo que se perdió.","No restaures un respaldo encima de la original; haz primero una copia.","Ubica tu último respaldo y anota su fecha.","Anota qué se hizo justo antes: borrado, migración, actualización."],w:"No intentes 'arreglarlo' a ciegas: en pérdida de datos el primer paso equivocado es el más caro."},
+  hack:{t:"Posible ataque o acceso no autorizado",s:["Cambia las contraseñas desde otro dispositivo limpio, empezando por correo y hosting.","Activa la verificación en dos pasos en todas las cuentas.","Cierra todas las sesiones abiertas y revoca accesos que no reconozcas.","Guarda evidencia (capturas, registros) y no borres nada todavía."],w:"No borres los registros del servidor: son la evidencia para saber por dónde entraron."},
+  auto:{t:"Automatizar una tarea",s:["Describe la tarea repetitiva paso a paso, como si se la explicaras a alguien nuevo.","Anota cada cuánto la haces y cuánto tiempo te toma.","Lista las herramientas que usas hoy (Excel, WhatsApp, correo, sistema).","Piensa qué resultado quieres: reporte, mensaje, registro o alerta."]},
+  idea:{t:"Aterrizar tu idea",s:["Escribe en una frase qué problema resuelve y para quién.","Lista las 3 funciones sin las que no tendría sentido.","Busca 2 o 3 productos parecidos y anota qué te gusta y qué no.","Define un presupuesto aproximado y una fecha ideal."]}
+};
+let dProb = "down", dUrg = "Esta semana";
+function renderDiag(){
+  const d = DIAG[dProb];
+  $("#dTitle").textContent = d.t;
+  $("#dSteps").innerHTML = d.s.map((x,i)=>`<li style="animation-delay:${i*90}ms">${esc(x)}</li>`).join("");
+  const w = $("#dWarn"); w.hidden = !d.w; w.textContent = d.w || "";
+}
+$("#probs").addEventListener("click", e => { const b = e.target.closest(".pb"); if(!b) return;
+  $$("#probs .pb").forEach(x=>x.classList.toggle("on", x===b)); dProb = b.dataset.p; renderDiag(); });
+$("#urg").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return;
+  $$("#urg .chip").forEach(x=>x.classList.toggle("on", x===b)); dUrg = b.dataset.u; });
+function diagMsg(){
+  const det = $("#dDetail").value.trim();
+  return `Hola Andrés, necesito ayuda.\n\nProblema: ${DIAG[dProb].t}\nUrgencia: ${dUrg}${det?`\nDetalle: ${det}`:""}\n\n(Enviado desde tu página)`;
+}
+$("#dWa").onclick = () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(diagMsg())}`, "_blank", "noopener");
+$("#dMail").onclick = () => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Ayuda: "+DIAG[dProb].t+" ("+dUrg+")")}&body=${encodeURIComponent(diagMsg())}`; };
+renderDiag();
+
+$$("[data-quote]").forEach(b => b.addEventListener("click", () => {
+  const msg = `Hola Andrés, vi tu página y quiero cotizar: ${b.dataset.quote}.\n\nMi negocio / proyecto: `;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}));
+$$("[data-tutor]").forEach(b => b.addEventListener("click", () => {
+  const msg = `Hola Andrés, quiero agendar una tutoría de ${b.dataset.tutor}.\n\nTema: \nNivel (colegio / universidad / trabajo): \nDisponibilidad: `;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}));
+bindCards();
+
+/* ===================== INICIO ===================== */
+$("#y").textContent = new Date().getFullYear();
+renderProjects(null);
+refresh(false);
+setInterval(() => refresh(true), 5*60*1000);   // se actualiza solo cada 5 minutos
+</script>
+<script src="music.js" data-style="lofi"></script>
+</body>
+</html>
